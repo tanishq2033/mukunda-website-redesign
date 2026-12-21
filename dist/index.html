@@ -1,41 +1,485 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mukunda Infraventures · Plots in Nagpur</title>
-<style>
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f7f5ee;color:#21372e;font:15px Arial,sans-serif}a,button{font:inherit;color:inherit;text-decoration:none;cursor:pointer;background:none;border:none;padding:0}header,nav,.row,.actions,.brand,.pill,.bar{display:flex;align-items:center;gap:24px}header,.bar,.row{justify-content:space-between}main{position:relative;isolation:isolate;height:100svh;min-height:610px;overflow:hidden;color:white;background:#26372b;padding:0 5vw;display:flex;flex-direction:column;justify-content:space-between}
-main img,main:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}main img{opacity:0;transition:opacity 1s,transform 12s;object-position:60% center}main img.on{opacity:1;transform:scale(1.075)}main:after{content:'';z-index:-1;background:linear-gradient(180deg,#101a1999,transparent 28%,transparent 52%,#07140fcd),linear-gradient(90deg,#09181196,transparent 82%)}
-header{height:100px;border-bottom:1px solid #ffffff55;font-size:14px}.brand{gap:12px;font:24px Georgia;letter-spacing:2px}.brand small{display:block;font:9px Arial;letter-spacing:3.25px;margin-top:3px}nav{gap:3vw}nav a:hover,footer a:hover{text-decoration:underline;text-underline-offset:7px}.pill,.round{border-radius:50px;border:1px solid #ffffffa6;justify-content:center;transition:.3s}.pill{padding:14px 23px;font-size:14px}.pill span,.round{font-size:21px;line-height:1}.solid,.pill:hover,.round:hover{background:#f9f6ed;color:#1c2e23}.solid:hover{background:#eed7aa}.intro{margin:5vh 0 0 2vw;animation:rise 1s both}@keyframes rise{from{opacity:0;transform:translateY(25px)}}.label{font:11px Arial;letter-spacing:2.6px;text-transform:uppercase;display:flex;align-items:center;gap:15px}.label:before{content:'';width:42px;height:1px;background:currentColor}
-h1,h2,h3{font:normal clamp(62px,7.9vw,142px)/.98 Georgia,serif;letter-spacing:-.052em;margin:28px 0 42px}i{color:#f2d9a9}.round{display:inline-grid;place-items:center;width:48px;height:48px}.actions button{display:flex;align-items:center;gap:13px;font-size:14px}.actions{gap:32px}.bar{padding:0 0 5vh;font-size:13px}.bar div{display:flex;align-items:center;gap:12px}.track{width:110px;background:#fff5;height:2px}.track b{display:block;height:100%;background:white;width:33%;transition:.6s}.bar strong{font:24px Georgia}.bar a{display:grid;gap:6px;text-align:right;margin-right:12px}
-section,footer{padding:7vw}.row{flex-wrap:wrap}h2{font-size:clamp(44px,5.4vw,90px)}.filters button{padding:10px 15px;border-bottom:1px solid #ccc}.filters .active{border-bottom:2px solid;font-weight:bold}article{display:grid;grid-template-columns:repeat(3,1fr);gap:42px 24px;margin:24px 0}article button{text-align:left;animation:rise .6s both}figure{margin:0;overflow:hidden}figure img{width:100%;aspect-ratio:1.35;object-fit:cover;display:block;transition:.8s}button:hover img{transform:scale(1.07)}h3{font-size:clamp(27px,2.4vw,42px);margin:20px 0 12px}h3 span{float:right;font:22px Arial}p{line-height:1.7;max-width:600px}#about{background:#e9e7dc}#about p{font-size:19px}footer,dialog{background:#142e25;color:white}footer p{margin:35px 0}dialog{width:min(850px,94vw);border:none;padding:30px}dialog::backdrop{background:#07150ee0}dialog video{width:100%;max-height:72vh}dialog button{float:right;font-size:28px}dialog a{display:inline-block;margin:10px 18px 10px 0;text-decoration:underline}dialog img{width:100%;max-height:40vh;object-fit:cover}#menu{display:none}
-@media(max-width:820px){article{grid-template-columns:1fr 1fr}nav{display:none}#menu{display:block;font-size:24px}nav.open{display:grid;background:#193228;position:absolute;top:78px;left:0;width:100%;padding:30px;gap:24px;z-index:3}header{height:78px;gap:12px}.brand{font-size:17px;gap:6px}.brand small{font-size:6px;letter-spacing:2.6px}.brand svg{width:32px}header .pill{margin-left:auto;padding:10px 14px;gap:6px;font-size:12px}}
-@media(max-width:600px){article{grid-template-columns:1fr}.intro{margin:0}.actions{gap:16px}.actions .pill{padding:13px;gap:7px}.actions button{gap:7px}.round{width:40px;height:40px}.track{width:40px}.bar{gap:6px}.bar div{gap:7px}.bar strong{font-size:18px}.bar a{margin:0}.bar{font-size:11px}.label{font-size:9px}h1{font-size:13.7vw}section,footer{padding:65px 6vw}.filters button{padding:10px}.row{gap:8px}header .pill span{display:none}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-</style>
-<main id="home">
-<img class="on" src="ayodhya.webp" alt=""><img src="karma-1.webp" alt=""><img src="keshavam-city-9-view1.webp" alt="">
-<header><a class="brand" href="#home"><svg width="46" height="48" viewBox="0 0 46 48" fill="none" stroke="#efd4a0" stroke-width="2"><path d="M2 42V14L12 6l11 15L34 6l10 8v28M8 42V16l15 21 15-21v26M14 42V32l9 13 9-13v10"/></svg><div>MUKUNDA<small>INFRAVENTURES</small></div></a>
-<nav onclick="this.classList.remove('open')"><a href="#home">Home</a><a href="#projects">Projects</a><a href="#about">About Us</a><a href="#faq">FAQs</a><a href="#contact">Contact</a></nav><a class="pill" href="#contact">Book a Site Visit <span>↗</span></a><button id="menu" aria-label="Toggle menu" onclick="document.querySelector('nav').classList.toggle('open')">☰</button></header>
-<div class="intro"><div class="label">Real estate developers · Nagpur</div><h1>Building dreams.<br><i>Creating legacies.</i></h1><div class="actions"><a class="pill solid" href="#projects">Explore Projects <span>↘</span></a><button onclick="film()"><span class="round">▷</span>Watch Film</button></div></div>
-<div class="bar"><div> <span id="count">01</span><span class="track"><b></b></span>03</div><div><a href="#projects" id="caption"></a><button class="round" aria-label="Previous project" onclick="slide(-1)">←</button><button class="round" aria-label="Next project" onclick="slide(1)">→</button></div></div></main>
-<section id="projects"><div class="label">Nagpur, Maharashtra</div><div class="row"><h2>Our projects</h2><div class="filters"><button class="active">All</button><button>Residential</button><button>Industrial</button></div></div><article></article><p>Completed project · Keshavam City 7, Takli, MIHAN · 50 acres · Sold out · MahaRERA P50500053567</p></section>
-<section id="about"><div class="label">About Mukunda</div><h2>Rooted in Nagpur</h2><p>We’re the land development company of the Mukund Group. Our team plans gated residential neighbourhoods around Nagpur and develops industrial plots along Bhandara Road.</p><div class="row"><h3>10+ projects</h3><h3>2.6M+ sq ft developed</h3><h3>820+ families</h3></div></section>
-<section id="faq"><h2>Before you visit</h2><details><summary>What comes with a residential plot?</summary><p>Residential layouts include gated entry, paved internal roads, street lighting, water connections, underground drainage and landscaped gardens. Ayodhya also includes a clubhouse, pool and gym.</p></details><hr><details><summary>Where can I check registration details?</summary><p>Select a project above for its registration status. Search the listed number on the <a href="https://maharera.maharashtra.gov.in/"><u>MahaRERA portal ↗</u></a>.</p></details><hr><details><summary>How do I arrange a site visit?</summary><p>Choose a project and request a visit via WhatsApp. Include your preferred date and time so our team can confirm the appointment.</p></details></section>
-<footer id="contact"><div class="label">Contact us</div><h2>Book a site visit</h2><div class="row"><a class="pill solid" href="https://wa.me/918956944848?text=Hello%2C%20I%27d%20like%20to%20arrange%20a%20site%20visit.">Request via WhatsApp ↗</a><a href="tel:+918956944848">+91 89569 44848</a><a href="mailto:info@mukundainfraventures.in">info@mukundainfraventures.in</a></div><p>251, Small Factory Area, Bhandara Road<br>Nagpur, Maharashtra 440008</p><hr><div class="row"><p>© 2026 Mukunda Infraventures</p><a href="https://mukundainfraventures.in/blog">Blog ↗</a><a href="https://mukundainfraventures.in/career">Careers ↗</a><a href="#home">Back to top ↑</a></div></footer>
-<dialog><button aria-label="Close" onclick="this.parentNode.close()">×</button><div id="panel"></div></dialog>
-<script>
-const data=[
-['Ayodhya','Tarodi',10,'P50500079303','ayodhya.webp','3NdhM5iBiZ3umvFR6'],
-['Karmabhoomi','Mahalgaon, Bhandara Road',40,'P50500055060','karma1.webp','y1FWgnRZaZ9D1PCb9'],
-['Keshavam City 9','Wagdhara, Hingna',6,'P50500054443','keshavam-city-9-view1.webp'],
-['Vraj','Jamtha',7,'Applied for','vraj.jpg','pNpWfEgFUrj954iQ6'],
-['Dwarka','Sumthana',5,'Applied for','dwar-2.webp','gKPs4jz72w2jwZqv9'],
-['Keshavam City 10','Wagdhara, Hingna',5,'Applied for','keshavam-city-7.webp']]
-let current=0
-const modal=document.querySelector('dialog'),type=j=>j===1?'Industrial':'Residential'
-modal.onclose=()=>panel.replaceChildren()
-function film(){panel.innerHTML='<h3>Karmabhoomi</h3><video controls playsinline autoplay poster="karma1.webp" src="https://mukundainfraventures.in/assets/vedio/Karma_Bhoomi.mp4"></video>';modal.showModal()}
-function slide(n){current=(current+n+3)%3;document.querySelectorAll('main img').forEach((el,j)=>el.classList.toggle('on',current===j));count.textContent='0'+(current+1);document.querySelector('.track b').style.width=(current+1)*100/3+'%';caption.innerHTML='<strong>'+data[current][0]+'</strong>'+data[current][1];caption.onclick=e=>{e.preventDefault();show(current)}}
-slide(0)
-function show(j){const [name,place,size,reg,img,map]=data[j];panel.innerHTML='<h3>'+name+'</h3><img alt="" src="'+img+'"><p>'+type(j)+' plots · '+size+' acres · '+place+', Nagpur<br>MahaRERA · '+reg+'</p><a href="https://wa.me/918956944848?text='+encodeURIComponent("Hello, I'd like to visit "+name)+'">Request a visit via WhatsApp ↗</a>'+(map?'<a href="https://maps.app.goo.gl/'+map+'">View map ↗</a>':'');modal.showModal()}
-const filters=document.querySelectorAll('.filters button')
-filters.forEach((btn,k)=>btn.onclick=()=>{filters.forEach(b=>b.classList.toggle('active',b===btn));document.querySelector('article').innerHTML=data.map(([name,place,size,reg,img],j)=>k&&type(j)!==btn.textContent?'':'<button onclick="show('+j+')"><figure><img loading="lazy" src="'+img+'" alt=""></figure><h3>'+name+'<span>↗</span></h3>'+place+' · '+size+' acres</button>').join('')})
-filters[0].click()
-</script></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mukunda Infraventures · Plots in Nagpur</title>
+  <meta name="description" content="Thoughtfully planned residential plots and industrial estates across Nagpur by Mukunda Infraventures.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css?v=6">
+</head>
+<body>
+
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Mukunda Home"><svg class="brand-logo-svg" viewBox="0 0 360 66" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MUKUNDA">
+  <path d="M8 50V14L27 38L46 14V50" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M64 14V34C64 43 71 50 80 50C89 50 96 43 96 34V14" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M114 14V50M139 14L114 33M124 27C134 39 146 57 171 57C186 57 195 52 201 46" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M154 14V31C154 40 161 46 170 46C179 46 186 40 186 31V14" stroke="#E62028" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="170" cy="31" r="4.6" fill="#E62028"/>
+  <path d="M210 50V14L244 50V14" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M262 14H277C289 14 297 21 297 32C297 43 289 50 277 50H262V14Z" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M312 50L331 14L350 50M319 39H343" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html" class="active">Home</a>
+        <a href="index.html#projects">Developments</a>
+        <a href="contact.html#locations">Locations</a>
+        <a href="about.html">About</a>
+        <a href="faq.html">FAQs</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn-pill" type="button" onclick="openEnquiry('Schedule Site Visit')">Book a Site Visit <span class="arrow">↗</span></button>
+        <button class="menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" id="menuBtn">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="hero">
+    <div class="hero-slides" aria-hidden="true">
+      <img class="on" src="ayodhya.webp" alt="">
+      <img src="karma-1.webp" alt="">
+      <img src="keshavam-city-9-view1.webp" alt="">
+    </div>
+
+    <div class="hero-body">
+      <div class="eyebrow">Real estate developers · Nagpur</div>
+      <h1 class="hero-title"><span>Building dreams.</span><em>Creating legacies.</em></h1>
+      <p class="hero-sub">Gated residential plots and industrial estates across Nagpur’s growth corridors, planned by the Mukund Group.</p>
+      <div class="hero-actions">
+        <a class="btn-pill solid" href="#projects">Explore Projects <span class="arrow">↘</span></a>
+        <button class="film-btn" type="button" onclick="openFilmUrl('Karmabhoomi, Bhandara Road','Project Film · 40 Acres','https://mukundainfraventures.in/assets/vedio/Karma_Bhoomi.mp4','karma1.webp',false)">
+          <span class="play-ring" aria-hidden="true">▶</span>
+          <span>Watch Film</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="hero-bar">
+      <div class="hero-tabs" role="tablist" aria-label="Featured developments">
+        <button type="button" class="hero-tab on" role="tab" aria-selected="true" onclick="renderSlide(0, true)">
+          <span class="hero-tab-num">01</span>
+          <span class="hero-tab-name">Ayodhya</span>
+          <span class="hero-tab-loc">Tarodi · 10 acres</span>
+        </button>
+        <button type="button" class="hero-tab" role="tab" aria-selected="false" onclick="renderSlide(1, true)">
+          <span class="hero-tab-num">02</span>
+          <span class="hero-tab-name">Karmabhoomi</span>
+          <span class="hero-tab-loc">Bhandara Rd · 40 acres</span>
+        </button>
+        <button type="button" class="hero-tab" role="tab" aria-selected="false" onclick="renderSlide(2, true)">
+          <span class="hero-tab-num">03</span>
+          <span class="hero-tab-name">Keshavam City 9</span>
+          <span class="hero-tab-loc">Hingna · 6 acres</span>
+        </button>
+      </div>
+      <a class="hero-view-link" id="heroViewBtn" href="ayodhya.html">View project <span aria-hidden="true">↗</span></a>
+    </div>
+  </main>
+
+  <div class="rera-ticker" aria-label="MahaRERA Registrations">
+    <div class="rera-ticker-label">MahaRERA</div>
+    <div class="rera-ticker-viewport">
+      <div class="rera-ticker-track">
+        <a href="ayodhya.html"><strong>Ayodhya</strong> P50500079303 · Tarodi, 10 Acres</a>
+        <a href="karmabhoomi.html"><strong>Karmabhoomi</strong> P50500055060 · Bhandara Rd, 40 Acres</a>
+        <a href="keshavam-city-9.html"><strong>Keshavam City 9</strong> P50500054443 · Hingna, 6 Acres</a>
+        <a href="keshavam-city-7.html"><strong>Keshavam City 7</strong> P50500053567 · MIHAN, 50 Acres (Sold Out)</a>
+        <a href="ayodhya.html"><strong>Ayodhya</strong> P50500079303 · Tarodi, 10 Acres</a>
+        <a href="karmabhoomi.html"><strong>Karmabhoomi</strong> P50500055060 · Bhandara Rd, 40 Acres</a>
+        <a href="keshavam-city-9.html"><strong>Keshavam City 9</strong> P50500054443 · Hingna, 6 Acres</a>
+        <a href="keshavam-city-7.html"><strong>Keshavam City 7</strong> P50500053567 · MIHAN, 50 Acres (Sold Out)</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="projects" class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <div class="eyebrow">Nagpur, Maharashtra</div>
+          <h2 class="section-title">Our developments</h2>
+        </div>
+        <div class="filters" role="tablist" aria-label="Filter projects by category">
+          <button type="button" class="active" data-filter="All">All<sup>06</sup></button>
+          <button type="button" data-filter="Residential">Residential<sup>05</sup></button>
+          <button type="button" data-filter="Industrial">Industrial<sup>01</sup></button>
+        </div>
+      </div>
+
+      <div class="projects-grid is-all" id="projectGrid"></div>
+
+      <a class="completed-strip reveal" href="keshavam-city-7.html">
+        <div class="completed-left">
+          <span class="status-pill">Completed · Sold out</span>
+          <strong>Keshavam City 7</strong>
+          <span>Takli, MIHAN · 50 acres</span>
+        </div>
+        <div class="completed-right">MahaRERA · P50500053567 · View page ↗</div>
+      </a>
+    </div>
+  </section>
+
+  <section id="amenities" class="section section-pure">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <div class="eyebrow">Standard specifications</div>
+          <h2 class="section-title">What every Mukunda residential layout includes</h2>
+        </div>
+        <p class="section-sub">Core infrastructure delivered across our gated residential plotting developments in Nagpur.</p>
+      </div>
+      <div class="amenities-grid reveal">
+        <div class="amenity-item"><span class="amenity-num">01</span><span>Gated entry with 24/7 security and CCTV</span></div>
+        <div class="amenity-item"><span class="amenity-num">02</span><span>Wide internal roads with street lighting</span></div>
+        <div class="amenity-item"><span class="amenity-num">03</span><span>Underground drainage and sewage</span></div>
+        <div class="amenity-item"><span class="amenity-num">04</span><span>Water connection to each plot</span></div>
+        <div class="amenity-item"><span class="amenity-num">05</span><span>Electricity with transformer and street poles</span></div>
+        <div class="amenity-item"><span class="amenity-num">06</span><span>Landscaped gardens and a children’s play area</span></div>
+        <div class="amenity-item"><span class="amenity-num">07</span><span>Rainwater harvesting</span></div>
+      </div>
+      <div class="amenities-note reveal">
+        <span>Ayodhya also has a clubhouse, pool and gym. <a href="ayodhya.html">See Ayodhya →</a></span>
+        <span>Looking for industrial specs? <a href="karmabhoomi.html">See Karmabhoomi →</a></span>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="section section-soft">
+    <div class="container about-grid">
+      <div class="about-copy reveal">
+        <div class="eyebrow">About Mukunda</div>
+        <h2 class="section-title">Rooted in Nagpur</h2>
+        <p>We are the land development company of the Mukund Group. Our team plans gated residential neighbourhoods around Nagpur and develops well-connected industrial plots along Bhandara Road.</p>
+        <div class="corridors" aria-label="Key Nagpur corridors">
+          <a href="ayodhya.html">Tarodi</a>
+          <a href="karmabhoomi.html">Bhandara Road</a>
+          <a href="keshavam-city-9.html">Hingna</a>
+          <a href="vraj.html">Jamtha</a>
+          <a href="dwarka.html">Sumthana</a>
+          <a href="keshavam-city-7.html">MIHAN</a>
+          <a href="govardhan.html">Khasarmari</a>
+        </div>
+        <div style="margin-top:28px">
+          <a class="btn-pill outline-dark" href="about.html">Read Our Story &amp; Vision <span class="arrow">↗</span></a>
+        </div>
+      </div>
+
+      <div class="stats-list reveal">
+        <div class="stat-row">
+          <div class="stat-num">10+</div>
+          <div class="stat-label">
+            <strong>Developments</strong>
+            <span>Residential layouts and industrial estates across Nagpur</span>
+          </div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-num">2.6M+</div>
+          <div class="stat-label">
+            <strong>Sq ft developed</strong>
+            <span>Planned infrastructure with roads, drainage, and lighting</span>
+          </div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-num">820+</div>
+          <div class="stat-label">
+            <strong>Families</strong>
+            <span>Trusting Mukunda Infraventures for land ownership</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="locations" class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <div class="eyebrow">Site maps · Nagpur</div>
+          <h2 class="section-title">Find our sites</h2>
+        </div>
+        <p class="section-sub">Open any location in Google Maps for turn-by-turn directions, or call our site team directly to schedule a walkthrough.</p>
+      </div>
+      <div class="locations-grid">
+        <article class="map-card reveal">
+          <div class="map-frame">
+            <a class="map-open-btn" href="https://maps.app.goo.gl/y1FWgnRZaZ9D1PCb9" target="_blank" rel="noopener">Open in Maps ↗</a>
+            <iframe title="Karmabhumi location map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Mahalgaon,+Bhandara+Road,+Nagpur,+Maharashtra&amp;t=&amp;z=14&amp;ie=UTF8&amp;iwloc=&amp;output=embed"></iframe>
+          </div>
+          <div class="map-meta">
+            <h3>Karmabhumi</h3>
+            <p>Mahalgaon, Bhandara Road, Nagpur</p>
+            <a class="map-phone" href="tel:+918956944848"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+91 89569 44848</a>
+          </div>
+        </article>
+        <article class="map-card reveal">
+          <div class="map-frame">
+            <a class="map-open-btn" href="https://maps.app.goo.gl/3NdhM5iBiZ3umvFR6" target="_blank" rel="noopener">Open in Maps ↗</a>
+            <iframe title="Ayodhya location map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Tarodi,+Nagpur,+Maharashtra&amp;t=&amp;z=13&amp;ie=UTF8&amp;iwloc=&amp;output=embed"></iframe>
+          </div>
+          <div class="map-meta">
+            <h3>Ayodhya</h3>
+            <p>Tarodi, Nagpur</p>
+            <a class="map-phone" href="tel:+918956944848"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+91 89569 44848</a>
+          </div>
+        </article>
+        <article class="map-card reveal">
+          <div class="map-frame">
+            <a class="map-open-btn" href="https://maps.app.goo.gl/pNpWfEgFUrj954iQ6" target="_blank" rel="noopener">Open in Maps ↗</a>
+            <iframe title="Vraj location map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Vidarbha+Cricket+Association+Stadium,+Jamtha,+Nagpur&amp;t=&amp;z=14&amp;ie=UTF8&amp;iwloc=&amp;output=embed"></iframe>
+          </div>
+          <div class="map-meta">
+            <h3>Vraj</h3>
+            <p>Jamtha, Nagpur</p>
+            <a class="map-phone" href="tel:+918956944848"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+91 89569 44848</a>
+          </div>
+        </article>
+        <article class="map-card reveal">
+          <div class="map-frame">
+            <a class="map-open-btn" href="https://maps.app.goo.gl/gKPs4jz72w2jwZqv9" target="_blank" rel="noopener">Open in Maps ↗</a>
+            <iframe title="Dwarka location map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Sumthana,+MIHAN,+Nagpur,+Maharashtra&amp;t=&amp;z=13&amp;ie=UTF8&amp;iwloc=&amp;output=embed"></iframe>
+          </div>
+          <div class="map-meta">
+            <h3>Dwarka</h3>
+            <p>Sumthana, Nagpur</p>
+            <a class="map-phone" href="tel:+918956944848"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+91 89569 44848</a>
+          </div>
+        </article>
+        <article class="map-card reveal">
+          <div class="map-frame">
+            <a class="map-open-btn" href="https://maps.app.goo.gl/tMWFXCRUL6gDBait8" target="_blank" rel="noopener">Open in Maps ↗</a>
+            <iframe title="Govardhan location map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Khasarmari,+Nagpur,+Maharashtra&amp;t=&amp;z=13&amp;ie=UTF8&amp;iwloc=&amp;output=embed"></iframe>
+          </div>
+          <div class="map-meta">
+            <h3>Govardhan</h3>
+            <p>Khasarmari, Nagpur</p>
+            <a class="map-phone" href="tel:+918956944848"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+91 89569 44848</a>
+          </div>
+        </article>
+        <article class="map-office-card reveal">
+          <div>
+            <div class="eyebrow">Nagpur Office</div>
+            <h3>Guided <em>site visit</em></h3>
+            <p>251, Small Factory Area, Bhandara Road, Nagpur, Maharashtra 440008. Reach out and our team will coordinate transport or share exact plot pins.</p>
+          </div>
+          <div class="map-office-actions">
+            <a class="btn-pill solid" href="https://wa.me/918956944848?text=Hello%2C%20please%20share%20site%20directions%20and%20help%20me%20book%20a%20visit." target="_blank" rel="noopener">Get Directions on WhatsApp <span class="arrow">↗</span></a>
+            <a class="contact-link" href="tel:+918956944848">+91 89569 44848</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="quick-help" aria-label="Quick help">
+    <div class="container quick-help-grid reveal">
+      <div class="quick-help-copy">
+        <div class="eyebrow">Direct assistance</div>
+        <h2>Looking for something specific?</h2>
+        <p>Tell us what kind of plot you are exploring and our Nagpur team will connect you with the right advisor.</p>
+      </div>
+      <div class="quick-help-links">
+        <button type="button" onclick="openEnquiry('Residential Plots')"><span>Residential Plots</span><span>↗</span></button>
+        <button type="button" onclick="openEnquiry('Industrial Plots')"><span>Industrial Plots</span><span>↗</span></button>
+        <button type="button" onclick="openEnquiry('Schedule Site Visit')"><span>Schedule Site Visit</span><span>↗</span></button>
+        <a href="faq.html"><span>All 9 Buyer FAQs</span><span>↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="section">
+    <div class="container faq-grid">
+      <div class="faq-intro reveal">
+        <div class="eyebrow">Buyer guide</div>
+        <h2 class="section-title">Before you visit</h2>
+        <p>Straightforward answers on layout amenities, MahaRERA registration, and scheduling your walkthrough.</p>
+        <a class="btn-pill outline-dark" href="faq.html">Read all 9 FAQs <span class="arrow">↗</span></a>
+      </div>
+      <div class="faq-list reveal">
+        <details class="faq-item" open><summary><span>Which is the best area to buy a residential plot in Nagpur?</span><span class="faq-icon" aria-hidden="true"></span></summary><div class="faq-body">There is no single area that suits every buyer. It depends on your budget, preferred location and plans for the property. Look at road connectivity, nearby schools and markets, upcoming infrastructure and development in the surrounding area before making a decision.</div></details><details class="faq-item"><summary><span>What is the price of residential plots in Nagpur per sq ft?</span><span class="faq-icon" aria-hidden="true"></span></summary><div class="faq-body">Plot prices can differ considerably across Nagpur. Factors such as location, road access, plot dimensions, development around the property and approvals can influence the rate. Comparing a few properties in the same locality can give you a better idea of the current market price.</div></details><details class="faq-item"><summary><span>How do I check if a plot project is RERA registered?</span><span class="faq-icon" aria-hidden="true"></span></summary><div class="faq-body">You can visit the official <a href="https://maharera.maharashtra.gov.in/" target="_blank" rel="noopener">MahaRERA portal ↗</a> and search for the project or developer’s name. Check the registration number, project details and approval information shown on the portal before proceeding with a purchase.</div></details>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact" class="site-footer">
+    <div class="container">
+      <div class="footer-cta reveal">
+        <div class="eyebrow">Private site visit</div>
+        <h2 class="section-title">Book a <em>site visit</em></h2>
+        <div class="contact-bar">
+          <a class="btn-pill solid" href="https://wa.me/918956944848?text=Hello%2C%20I%27d%20like%20to%20arrange%20a%20site%20visit." target="_blank" rel="noopener">Request via WhatsApp <span class="arrow">↗</span></a>
+          <a class="contact-link" href="tel:+918956944848">+91 89569 44848</a>
+          <a class="contact-link" href="mailto:info@mukundainfraventures.in">info@mukundainfraventures.in</a>
+        </div>
+      </div>
+
+      <div class="footer-cols">
+        <div>
+          <a class="brand" href="index.html" aria-label="Mukunda Home"><svg class="brand-logo-svg" viewBox="0 0 360 66" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MUKUNDA">
+  <path d="M8 50V14L27 38L46 14V50" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M64 14V34C64 43 71 50 80 50C89 50 96 43 96 34V14" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M114 14V50M139 14L114 33M124 27C134 39 146 57 171 57C186 57 195 52 201 46" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M154 14V31C154 40 161 46 170 46C179 46 186 40 186 31V14" stroke="#E62028" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="170" cy="31" r="4.6" fill="#E62028"/>
+  <path d="M210 50V14L244 50V14" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M262 14H277C289 14 297 21 297 32C297 43 289 50 277 50H262V14Z" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M312 50L331 14L350 50M319 39H343" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></a>
+          <p>251, Small Factory Area, Bhandara Road<br>Nagpur, Maharashtra 440008</p>
+        </div>
+        <div>
+          <h4>Developments</h4>
+          <ul>
+            <li><a href="ayodhya.html">Ayodhya · Tarodi</a></li>
+            <li><a href="karmabhoomi.html">Karmabhoomi · Bhandara Rd</a></li>
+            <li><a href="keshavam-city-9.html">Keshavam City 9 · Hingna</a></li>
+            <li><a href="keshavam-city-10.html">Keshavam City 10 · Hingna</a></li>
+            <li><a href="vraj.html">Vraj · Jamtha</a></li>
+            <li><a href="dwarka.html">Dwarka · Sumthana</a></li>
+            <li><a href="keshavam-city-7.html">Keshavam City 7 · Sold Out</a></li>
+            <li><a href="govardhan.html">Govardhan · Khasarmari</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#projects">All Developments</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="faq.html">FAQs</a></li>
+            <li><a href="contact.html">Contact &amp; Locations</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <ul>
+            <li><a href="https://mukundainfraventures.in/blog" target="_blank" rel="noopener">Blog ↗</a></li>
+            <li><a href="https://mukundainfraventures.in/career" target="_blank" rel="noopener">Careers ↗</a></li>
+            <li><a href="https://maharera.maharashtra.gov.in/" target="_blank" rel="noopener">MahaRERA Portal ↗</a></li>
+            <li><a href="https://mukundainfraventures.in/privacy" target="_blank" rel="noopener">Privacy Policy ↗</a></li>
+            <li><a href="https://mukundainfraventures.in/terms" target="_blank" rel="noopener">Terms of Use ↗</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Mukunda Infraventure &amp; Projects Pvt. Ltd. · A Mukund Group company</span>
+        <div class="footer-socials">
+          <a href="https://www.instagram.com/mukunda.infraventures/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.facebook.com/mukundainfraventures" target="_blank" rel="noopener">Facebook</a>
+          <a href="https://www.youtube.com/@MukundaInfraventures" target="_blank" rel="noopener">YouTube</a>
+          <a href="https://www.linkedin.com/company/mukund-group" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="#top">Back to top ↑</a>
+        </div>
+      </div>
+
+      <p class="footer-disclaimer">
+        Disclaimer: This website is intended for informational purposes only. Project visuals, layouts, and specifications are indicative and subject to revision as per statutory approvals. Verify individual project registration status and details on the official MahaRERA portal (maharera.maharashtra.gov.in).
+      </p>
+    </div>
+  </footer>
+
+  <button type="button" class="enquire-fab" id="enquireFab" onclick="openEnquiry()" aria-label="Open guided enquiry">
+    <span class="enquire-dot" aria-hidden="true"></span>
+    <span>Enquire Now</span>
+  </button>
+
+  <dialog id="modal" aria-label="Mukunda modal">
+    <button class="modal-close" type="button" aria-label="Close modal" onclick="modal.close()">×</button>
+    <div id="panel"></div>
+  </dialog>
+
+  <script src="site.js?v=6"></script>
+  <script>
+    const heroPages = ['ayodhya.html', 'karmabhoomi.html', 'keshavam-city-9.html'];
+    const cardsData = [
+      { slug: 'ayodhya.html', name: 'Ayodhya', place: 'Tarodi', acres: 10, type: 'Residential', rera: 'P50500079303', img: 'ayodhya.webp' },
+      { slug: 'karmabhoomi.html', name: 'Karmabhoomi', place: 'Mahalgaon, Bhandara Road', acres: 40, type: 'Industrial', rera: 'P50500055060', img: 'karma1.webp' },
+      { slug: 'keshavam-city-9.html', name: 'Keshavam City 9', place: 'Wagdhara, Hingna', acres: 6, type: 'Residential', rera: 'P50500054443', img: 'keshavam-city-9-view1.webp' },
+      { slug: 'vraj.html', name: 'Vraj', place: 'Jamtha', acres: 7, type: 'Residential', rera: 'Applied for', img: 'vraj.jpg' },
+      { slug: 'dwarka.html', name: 'Dwarka', place: 'Sumthana', acres: 5, type: 'Residential', rera: 'Applied for', img: 'dwar-2.webp' },
+      { slug: 'keshavam-city-10.html', name: 'Keshavam City 10', place: 'Wagdhara, Hingna', acres: 5, type: 'Residential', rera: 'Applied for', img: 'keshavam-city-7.webp' }
+    ];
+
+    let current = 0;
+    let slideTimer;
+    const slides = document.querySelectorAll('.hero-slides img');
+    const heroTabs = document.querySelectorAll('.hero-tab');
+    const heroTabsWrap = document.querySelector('.hero-tabs');
+    const heroViewBtn = document.getElementById('heroViewBtn');
+
+    function renderSlide(index, userTriggered = false) {
+      current = (index + 3) % 3;
+      slides.forEach((img, i) => img.classList.toggle('on', i === current));
+      heroTabs.forEach((tab, i) => {
+        const active = i === current;
+        tab.classList.remove('on');
+        if (active) {
+          void tab.offsetWidth;
+          tab.classList.add('on');
+        }
+        tab.setAttribute('aria-selected', active);
+      });
+      if (heroViewBtn) heroViewBtn.href = heroPages[current];
+      if (userTriggered) {
+        clearInterval(slideTimer);
+        heroTabsWrap.classList.add('manual');
+      }
+    }
+
+    function startTimer() {
+      clearInterval(slideTimer);
+      if (heroTabsWrap.classList.contains('manual') || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      slideTimer = setInterval(() => renderSlide(current + 1), 5500);
+    }
+
+    heroTabsWrap.addEventListener('mouseenter', () => clearInterval(slideTimer));
+    heroTabsWrap.addEventListener('mouseleave', () => startTimer());
+    heroTabsWrap.addEventListener('keydown', event => {
+      if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+      event.preventDefault();
+      renderSlide(current + (event.key === 'ArrowRight' ? 1 : -1), true);
+      heroTabs[current].focus();
+    });
+    let touchStart;
+    const hero = document.querySelector('.hero');
+    hero.addEventListener('touchstart', event => {
+      touchStart = event.touches[0];
+    }, { passive: true });
+    hero.addEventListener('touchend', event => {
+      if (!touchStart) return;
+      const end = event.changedTouches[0];
+      const dx = end.clientX - touchStart.clientX;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(end.clientY - touchStart.clientY) * 2) {
+        renderSlide(current + (dx < 0 ? 1 : -1), true);
+      }
+    });
+    renderSlide(0);
+    startTimer();
+
+    const grid = document.getElementById('projectGrid');
+    const filterBtns = document.querySelectorAll('.filters button');
+    function renderProjects(category) {
+      grid.classList.toggle('is-all', category === 'All');
+      grid.innerHTML = cardsData.map((p, i) => {
+        if (category !== 'All' && p.type !== category) return '';
+        return `
+          <a class="project-card" href="${p.slug}" style="animation-delay:${(i % 3) * 60}ms">
+            <figure class="project-media"><img loading="lazy" src="${p.img}" alt="${p.name} in ${p.place}, Nagpur"></figure>
+            <div class="project-top"><h3>${p.name}</h3><span class="project-arrow" aria-hidden="true">↗</span></div>
+            <div class="project-meta"><span>${p.type} · ${p.place} · ${p.acres} acres</span><span class="project-rera">${p.rera === 'Applied for' ? 'RERA applied' : p.rera}</span></div>
+          </a>`;
+      }).join('');
+    }
+    filterBtns.forEach(btn => btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.toggle('active', b === btn));
+      renderProjects(btn.dataset.filter);
+    }));
+    renderProjects('All');
+  </script>
+</body>
+</html>
