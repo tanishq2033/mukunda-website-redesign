@@ -431,7 +431,7 @@
       current = (index + 3) % 3;
       const activeImage = slides[current];
       if (activeImage.dataset.src) {
-        activeImage.srcset = activeImage.dataset.srcset;
+        if (activeImage.dataset.srcset) activeImage.srcset = activeImage.dataset.srcset;
         activeImage.src = activeImage.dataset.src;
         delete activeImage.dataset.src;
       }
