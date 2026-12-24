@@ -1,8 +1,8 @@
-const CACHE_NAME = 'mukunda-static-59d1d6e17b54';
-const HTML_CACHE = 'mukunda-pages-59d1d6e17b54';
+const CACHE_NAME = 'mukunda-static-27f980be5920';
+const HTML_CACHE = 'mukunda-pages-27f980be5920';
 const PRECACHE_URLS = [
   './site.6351472c1e13.min.css',
-  './site.adb823577cf7.min.js',
+  './site.9129c5a3459f.min.js',
 ];
 
 self.addEventListener('install', event => {

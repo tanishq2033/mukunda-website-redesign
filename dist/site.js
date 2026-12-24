@@ -87,6 +87,46 @@ function onScroll() {
 window.addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 
+// Sync red active underline between Locations & Contact on contact.html
+(function initContactNavHighlight() {
+  if (!/\/contact\.html$/i.test(location.pathname)) return;
+  const nav = document.querySelector('.site-nav');
+  if (!nav) return;
+  const locLink = nav.querySelector('a[href="contact.html#locations"]');
+  const contactLink = nav.querySelector('a[href="contact.html"]');
+  const locSection = document.getElementById('locations');
+  if (!locLink || !contactLink) return;
+
+  function setLocationsActive(isLocations) {
+    locLink.classList.toggle('active', isLocations);
+    contactLink.classList.toggle('active', !isLocations);
+  }
+
+  function syncByPosition() {
+    if (location.hash === '#locations') {
+      setLocationsActive(true);
+      return;
+    }
+    if (locSection) {
+      const rect = locSection.getBoundingClientRect();
+      setLocationsActive(rect.top <= 160 && rect.bottom > 160);
+    } else {
+      setLocationsActive(false);
+    }
+  }
+
+  locLink.addEventListener('click', () => setLocationsActive(true));
+  contactLink.addEventListener('click', () => setLocationsActive(false));
+  window.addEventListener('hashchange', syncByPosition);
+  window.addEventListener('scroll', () => {
+    if (locSection) {
+      const rect = locSection.getBoundingClientRect();
+      setLocationsActive(rect.top <= 160 && rect.bottom > 160);
+    }
+  }, { passive: true });
+  syncByPosition();
+})();
+
 // Shared Modal (Enquiry wizard & Film player)
 const modal = document.getElementById('modal');
 const panel = document.getElementById('panel');
