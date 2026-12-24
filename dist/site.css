@@ -201,8 +201,22 @@ img { display: block; max-width: 100%; }
 }
 .site-header.scrolled .header-inner { border-bottom-color: transparent; }
 
-.brand { display: inline-flex; align-items: center; flex-shrink: 0; }
+.brand { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; }
 .brand-logo-svg { width: 168px; height: auto; display: block; }
+.brand-logo-img {
+  height: 38px;
+  width: auto;
+  display: block;
+  transition: transform 0.25s var(--ease), height 0.35s var(--ease);
+}
+.site-header.scrolled .brand-logo-img { height: 32px; }
+.brand:hover .brand-logo-img { transform: scale(1.03); }
+.brand-footer .brand-logo-img { height: 42px; }
+.logo-cover-img {
+  width: min(360px, 78vw);
+  height: auto;
+  display: block;
+}
 
 .site-nav {
   display: flex;
