@@ -1,0 +1,6 @@
+{
+  "name": "mukunda-website",
+  "private": true,
+  "scripts": { "build": "node scripts/build-assets.mjs && node scripts/build-production.mjs" },
+  "devDependencies": { "esbuild": "0.28.2", "html-minifier-terser": "6.1.0" }
+}

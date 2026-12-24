@@ -1,4 +1,67 @@
 // Shared interactive behavior across all Mukunda Infraventures pages
+(function initLogoCover() {
+  const root = document.documentElement;
+  const cover = document.getElementById('logoCover');
+  if (!cover || !root.classList.contains('cover-on')) return;
+  let dismissed = false;
+  function finish() {
+    root.classList.remove('cover-on', 'cover-leaving');
+  }
+  function dismiss() {
+    if (dismissed) return;
+    dismissed = true;
+    root.classList.add('cover-leaving');
+    root.classList.remove('cover-on');
+    window.setTimeout(finish, 680);
+  }
+  cover.addEventListener('click', dismiss, { once: true });
+  window.setTimeout(dismiss, 1180);
+  window.setTimeout(finish, 2300);
+  window.addEventListener('pageshow', e => { if (e.persisted) finish(); });
+})();
+
+(function initPageTransitions() {
+  const root = document.documentElement;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function resetAll() {
+    root.classList.remove('page-leave', 'page-leave-go', 'page-enter', 'page-enter-go');
+  }
+  if (reduced) {
+    resetAll();
+    return;
+  }
+  if (root.classList.contains('page-enter')) {
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      root.classList.add('page-enter-go');
+    }));
+    window.setTimeout(resetAll, 1320);
+  }
+  window.addEventListener('pageshow', e => { if (e.persisted) resetAll(); });
+
+  const norm = p => (p || '/').replace(/\/index\.html$/, '/') || '/';
+  document.addEventListener('click', e => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const link = e.target.closest('a[href]');
+    if (!link) return;
+    if (link.target && link.target !== '_self') return;
+    if (link.hasAttribute('download')) return;
+    const href = link.getAttribute('href');
+    if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:') || href.startsWith('javascript:')) return;
+    let url;
+    try { url = new URL(href, location.href); } catch (_) { return; }
+    if (url.origin !== location.origin) return;
+    if (norm(url.pathname) === norm(location.pathname) && url.hash) return;
+    e.preventDefault();
+    try { sessionStorage.setItem('mukunda_enter', '1'); } catch (_) {}
+    root.classList.remove('cover-on', 'cover-leaving');
+    root.classList.add('page-leave');
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      root.classList.add('page-leave-go');
+    }));
+    window.setTimeout(() => { location.href = url.href; }, 430);
+  });
+})();
+
 const menuBtn = document.getElementById('menuBtn');
 const siteNav = document.querySelector('.site-nav');
 if (menuBtn && siteNav) {
@@ -34,10 +97,31 @@ if (modal && panel) {
 
 function openFilmUrl(title, meta, videoUrl, poster, isYouTube) {
   if (!modal || !panel) return;
-  const player = isYouTube
-    ? `<iframe src="${videoUrl}" title="${title}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`
-    : `<video controls playsinline autoplay poster="${poster || ''}" src="${videoUrl}"></video>`;
-  panel.innerHTML = `<div class="film-wrap"><div class="eyebrow">${meta}</div><h3>${title}</h3>${player}</div>`;
+  const media = new URL(videoUrl, location.href);
+  const expectedOrigin = isYouTube ? 'https://www.youtube.com' : 'https://mukundainfraventures.in';
+  if (media.origin !== expectedOrigin) return;
+
+  const wrapper = document.createElement('div');
+  wrapper.className = 'film-wrap';
+  const eyebrow = document.createElement('div');
+  eyebrow.className = 'eyebrow';
+  eyebrow.textContent = meta;
+  const heading = document.createElement('h3');
+  heading.textContent = title;
+  const player = document.createElement(isYouTube ? 'iframe' : 'video');
+  player.src = media.href;
+  if (isYouTube) {
+    player.title = title;
+    player.allow = 'autoplay; encrypted-media; picture-in-picture';
+    player.allowFullscreen = true;
+  } else {
+    player.controls = true;
+    player.playsInline = true;
+    player.autoplay = true;
+    if (poster) player.poster = poster;
+  }
+  wrapper.append(eyebrow, heading, player);
+  panel.replaceChildren(wrapper);
   modal.showModal();
 }
 
@@ -94,7 +178,7 @@ function openEnquiry(interest, preset) {
       fields.date?.value && 'Preferred date: ' + fields.date.value,
       fields.note.value.trim()
     ].filter(Boolean).join('\n');
-    window.open('https://wa.me/918956944848?text=' + encodeURIComponent(message), '_blank', 'noopener');
+    window.open('https://wa.me/918956944837?text=' + encodeURIComponent(message), '_blank', 'noopener');
   };
   modal.showModal();
   modal.scrollTop = 0;
@@ -105,11 +189,43 @@ function submitContactForm(e) {
   e.preventDefault();
   const f = e.target;
   const msg = `Hello, I'm ${f.name.value} (${f.phone.value}${f.email.value ? ', ' + f.email.value : ''}).\nProject: ${f.project.value}\nMessage: ${f.message.value || 'Please share layout details and visit timings.'}`;
-  window.open('https://wa.me/918956944848?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+  window.open('https://wa.me/918956944837?text=' + encodeURIComponent(msg), '_blank', 'noopener');
 }
 
-// Subtle scroll reveals
-if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+// Subtle scroll reveals & Bending Images card choreography
+const reducedMotionPref = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!reducedMotionPref) document.documentElement.classList.add('bend-ready');
+
+let bendObserver = null;
+window.observeBends = function observeBends() {
+  const targets = document.querySelectorAll('.project-card:not(.bend-in), .blog-card:not(.bend-in), .gallery-frame:not(.bend-in)');
+  if (!targets.length) return;
+  if (!('IntersectionObserver' in window) || reducedMotionPref) {
+    targets.forEach(el => el.classList.add('bend-in'));
+    return;
+  }
+  if (!bendObserver) {
+    bendObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('bend-in');
+          bendObserver.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -4% 0px', threshold: 0.04 });
+  }
+  const vh = window.innerHeight || document.documentElement.clientHeight;
+  targets.forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < vh * 0.96 && rect.bottom > 0) {
+      requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('bend-in')));
+    } else {
+      bendObserver.observe(el);
+    }
+  });
+};
+
+if ('IntersectionObserver' in window && !reducedMotionPref) {
   const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -119,7 +235,26 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
     });
   }, { rootMargin: '0px 0px -4% 0px', threshold: 0.01 });
   document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
+  window.observeBends();
 } else {
   document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+  window.observeBends();
 }
+
+function registerSiteCacheWorker() {
+  if (!('serviceWorker' in navigator)) return;
+  const isLocal = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
+  if (location.protocol !== 'https:' && !isLocal) return;
+
+  const register = () => {
+    navigator.serviceWorker.register('./sw.js?v=11', { scope: './' }).catch(() => {});
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', register, { once: true });
+  } else {
+    register();
+  }
+}
+
+registerSiteCacheWorker();
