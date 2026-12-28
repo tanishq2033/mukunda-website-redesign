@@ -168,10 +168,8 @@ function openFilmUrl(title, meta, videoUrl, poster, isYouTube) {
 const enquiryProjects = [
   'Ayodhya (Tarodi)',
   'Karmabhoomi (Bhandara Rd)',
-  'Keshavam City 9 (Hingna)',
-  'Keshavam City 10 (Hingna)',
   'Vraj (Jamtha)',
-  'Dwarka (Sumthana)',
+  'Dwarka (Sumthana · Upcoming)',
   'Govardhan (Khasarmari)',
   'Not sure yet'
 ];
@@ -179,7 +177,7 @@ const enquiryProjects = [
 function openEnquiry(interest, preset) {
   const visit = Boolean(preset) || interest === 'Schedule Site Visit';
   const page = location.pathname.split('/').pop().replace('.html', '');
-  const slugs = ['ayodhya', 'karmabhoomi', 'keshavam-city-9', 'keshavam-city-10', 'vraj', 'dwarka', 'govardhan'];
+  const slugs = ['ayodhya', 'karmabhoomi', 'vraj', 'dwarka', 'govardhan'];
   const selected = interest === 'Industrial Plots' ? 1 : slugs.indexOf(page);
   panel.innerHTML = `
     <div class="wizard">
@@ -198,7 +196,7 @@ function openEnquiry(interest, preset) {
   const fields = form.elements;
   enquiryProjects.forEach((project, index) => {
     if (interest === 'Residential Plots' && index === 1) return;
-    fields.project.add(new Option(project, project, false, index === (selected < 0 ? 7 : selected)));
+    fields.project.add(new Option(project, project, false, index === (selected < 0 ? 5 : selected)));
   });
   if (visit) fields.date.min = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Kolkata' });
   fields.visitor.oninput = () => fields.visitor.setCustomValidity('');

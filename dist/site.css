@@ -651,8 +651,10 @@ img { display: block; max-width: 100%; }
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(36px, 4vw, 52px) clamp(18px, 2vw, 28px);
 }
+.projects-grid.is-all { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.projects-grid.is-all .project-card { grid-column: span 2; }
 .projects-grid.is-all .project-card:nth-child(1),
-.projects-grid.is-all .project-card:nth-child(2) { grid-column: span 2; }
+.projects-grid.is-all .project-card:nth-child(2) { grid-column: span 3; }
 .projects-grid.is-all .project-card:nth-child(1) .project-media,
 .projects-grid.is-all .project-card:nth-child(2) .project-media { aspect-ratio: 16 / 10; }
 .projects-grid.is-all .project-card:nth-child(1) .project-top h3,
@@ -1255,6 +1257,7 @@ dialog::backdrop { background: rgba(5, 10, 30, 0.84); backdrop-filter: blur(6px)
 }
 @media (max-width: 1024px) {
   .projects-grid, .projects-grid.is-all, .projects-grid:not(.is-all), .locations-grid, .cards-3, .related-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .projects-grid.is-all .project-card,
   .projects-grid.is-all .project-card:nth-child(1),
   .projects-grid.is-all .project-card:nth-child(2) { grid-column: span 1; }
   .about-grid, .faq-grid, .quick-help-grid, .split-grid, .cards-2, .gallery-2, .find-us-card { grid-template-columns: 1fr; }
