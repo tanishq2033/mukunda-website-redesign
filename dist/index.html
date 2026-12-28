@@ -55,9 +55,9 @@
       <p class="hero-sub">Gated residential plots and industrial estates across Nagpur’s growth corridors, planned by the Mukund Group.</p>
       <div class="hero-actions">
         <a class="btn-pill solid" href="#projects">Explore Projects <span class="arrow">↘</span></a>
-        <button class="film-btn" type="button" onclick="openFilmUrl('Karmabhoomi, Bhandara Road','Project Film · 40 Acres','https://mukundainfraventures.in/assets/vedio/Karma_Bhoomi.mp4','karma1.webp?v=hq2',false)">
+        <button class="film-btn" id="heroFilmBtn" type="button" onclick="openActiveFilm()" aria-label="Watch Ayodhya film">
           <span class="play-ring" aria-hidden="true">▶</span>
-          <span>Watch Film</span>
+          <span id="heroFilmLabel">Watch Ayodhya</span>
         </button>
       </div>
       <div class="hero-socials" aria-label="Official social media links">
@@ -395,6 +395,15 @@
   <script src="site.15bb0fa7935d.min.js"></script>
   <script>
     const heroPages = ['ayodhya.html', 'karmabhoomi.html', 'vraj.html'];
+    const heroFilms = [
+      { title: 'Ayodhya, Tarodi', meta: 'Project Film · 10 Acres', url: 'https://mukundainfraventures.in/assets/vedio/Ayodhya.mp4', poster: 'ayodhya.webp?v=hq2', label: 'Watch Ayodhya' },
+      { title: 'Karmabhoomi, Bhandara Road', meta: 'Project Film · 40 Acres', url: 'https://mukundainfraventures.in/assets/vedio/Karma_Bhoomi.mp4', poster: 'karma1.webp?v=hq2', label: 'Watch Karmabhoomi' },
+      { title: 'Vraj, Jamtha', meta: 'Project Film · 7 Acres', url: 'https://mukundainfraventures.in/assets/vedio/Vraj.mp4', poster: 'vraj.jpg?v=hq2', label: 'Watch Vraj' }
+    ];
+    function openActiveFilm() {
+      const film = heroFilms[current] || heroFilms[0];
+      openFilmUrl(film.title, film.meta, film.url, film.poster, false);
+    }
     const cardsData = [
       { slug: 'ayodhya.html', name: 'Ayodhya', place: 'Tarodi', acres: 10, type: 'Residential', rera: 'P50500079303', img: 'ayodhya.webp?v=hq2' },
       { slug: 'karmabhoomi.html', name: 'Karmabhoomi', place: 'Mahalgaon, Bhandara Road', acres: 40, type: 'Industrial', rera: 'P50500055060', img: 'karma1.webp?v=hq2' },
@@ -409,6 +418,8 @@
     const heroTabs = document.querySelectorAll('.hero-tab');
     const heroTabsWrap = document.querySelector('.hero-tabs');
     const heroViewBtn = document.getElementById('heroViewBtn');
+    const heroFilmBtn = document.getElementById('heroFilmBtn');
+    const heroFilmLabel = document.getElementById('heroFilmLabel');
 
     function renderSlide(index, userTriggered = false) {
       current = (index + 3) % 3;
@@ -429,6 +440,11 @@
         tab.setAttribute('aria-selected', active);
       });
       if (heroViewBtn) heroViewBtn.href = heroPages[current];
+      const activeFilm = heroFilms[current];
+      if (activeFilm) {
+        if (heroFilmLabel) heroFilmLabel.textContent = activeFilm.label;
+        if (heroFilmBtn) heroFilmBtn.setAttribute('aria-label', activeFilm.label + ' film');
+      }
       if (userTriggered) {
         clearInterval(slideTimer);
         heroTabsWrap.classList.add('manual');
