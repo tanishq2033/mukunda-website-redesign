@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches){var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];var t=n?n.type:'navigate';var e='';try{e=sessionStorage.getItem('mukunda_enter')||'';sessionStorage.removeItem('mukunda_enter');}catch(_){}if(t!=='back_forward'){if(e==='1'){document.documentElement.classList.add('page-enter');}else if(t==='reload'||!(document.referrer&&document.referrer.indexOf(location.host)!==-1)||location.pathname==='/'||/\/index\.html$/.test(location.pathname)){document.documentElement.classList.add('cover-on');}}}</script>
-  <link rel="stylesheet" href="site.8b2426229e64.min.css">
+  <link rel="stylesheet" href="site.fd78364746de.min.css">
 </head>
 <body>
   <div class="page-bend" id="pageBend" aria-hidden="true"></div>
@@ -240,14 +240,14 @@
         if (filter === 'Industrial' && p.type !== 'Industrial') return '';
         if (filter === 'Milestone' && !p.milestone) return '';
         return `
-          <article class="project-card project-card-detailed" style="animation-delay:${(i % 3) * 60}ms">
+          <article class="project-card project-card-detailed${p.milestone ? ' is-upcoming' : ''}" style="animation-delay:${(i % 3) * 60}ms">
             <a href="${p.slug}">
-              <figure class="project-media"><img loading="lazy" src="${p.img}" alt="${p.name} in ${p.place}, Nagpur"></figure>
+              <figure class="project-media">${p.milestone ? '<span class="project-upcoming-badge"><span class="upcoming-dot" aria-hidden="true"></span>Upcoming</span>' : ''}<img loading="lazy" src="${p.img}" alt="${p.name} in ${p.place}, Nagpur"></figure>
               <div class="project-top"><h3>${p.name}</h3><span class="project-arrow" aria-hidden="true">↗</span></div>
             </a>
             <div class="project-meta">
               <span>${p.type} · ${p.place}</span>
-              <span class="badge-status${p.sold ? ' is-sold' : ''}">${p.status}</span>
+              <span class="badge-status${p.sold ? ' is-sold' : ''}${p.milestone ? ' is-upcoming' : ''}">${p.status}</span>
             </div>
             <p class="project-summary-line">${p.summary}</p>
             <div class="project-badges">${p.amenities.map(a => `<span>${a}</span>`).join('')}</div>
