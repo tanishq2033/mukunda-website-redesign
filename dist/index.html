@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches){var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];var t=n?n.type:'navigate';var e='';try{e=sessionStorage.getItem('mukunda_enter')||'';sessionStorage.removeItem('mukunda_enter');}catch(_){}if(t!=='back_forward'){if(e==='1'){document.documentElement.classList.add('page-enter');}else if(t==='reload'||!(document.referrer&&document.referrer.indexOf(location.host)!==-1)||location.pathname==='/'||/\/index\.html$/.test(location.pathname)){document.documentElement.classList.add('cover-on');}}}</script>
-  <link rel="stylesheet" href="site.fd78364746de.min.css">
+  <link rel="stylesheet" href="site.af04b27d6cd4.min.css">
 </head>
 <body>
   <div class="page-bend" id="pageBend" aria-hidden="true"></div>
@@ -165,8 +165,9 @@
           <a href="dwarka.html">Sumthana</a>
           <a href="govardhan.html">Khasarmari</a>
         </div>
-        <div style="margin-top:28px">
+        <div style="margin-top:28px;display:flex;flex-wrap:wrap;gap:12px">
           <a class="btn-pill outline-dark" href="about.html">Read Our Story &amp; Vision <span class="arrow">↗</span></a>
+          <button class="btn-pill solid" type="button" onclick="openFilmUrl('Mukunda Infraventures','Brand Documentary · 1:47','videos/mukunda-documentary.mp4','ayodhya.webp?v=hq2',false,'https://drive.google.com/file/d/1ARhdsF2hrQIQkGBFYcRjlNgqlHAa-clY/preview')">▶ Watch Documentary</button>
         </div>
       </div>
 
@@ -392,24 +393,24 @@
     <div id="panel"></div>
   </dialog>
 
-  <script src="site.15bb0fa7935d.min.js"></script>
+  <script src="site.abb4affa6a3e.min.js"></script>
   <script>
     const heroPages = ['ayodhya.html', 'karmabhoomi.html', 'vraj.html'];
     const heroFilms = [
-      { title: 'Ayodhya, Tarodi', meta: 'Project Film · 10 Acres', url: 'https://mukundainfraventures.in/assets/vedio/Ayodhya.mp4', poster: 'ayodhya.webp?v=hq2', label: 'Watch Ayodhya' },
-      { title: 'Karmabhoomi, Bhandara Road', meta: 'Project Film · 40 Acres', url: 'https://mukundainfraventures.in/assets/vedio/Karma_Bhoomi.mp4', poster: 'karma1.webp?v=hq2', label: 'Watch Karmabhoomi' },
-      { title: 'Vraj, Jamtha', meta: 'Project Film · 7 Acres', url: 'https://mukundainfraventures.in/assets/vedio/Vraj.mp4', poster: 'vraj.jpg?v=hq2', label: 'Watch Vraj' }
+      { title: 'Ayodhya, Tarodi', meta: 'Project Film · 10 Acres', url: 'https://mukundainfraventures.in/assets/vedio/Ayodhya.mp4', poster: 'ayodhya.webp?v=hq2', label: 'Watch Ayodhya', fallback: '' },
+      { title: 'Karmabhoomi, Bhandara Road', meta: 'Project Film · 40 Acres', url: 'https://mukundainfraventures.in/assets/vedio/Karma_Bhoomi.mp4', poster: 'karma1.webp?v=hq2', label: 'Watch Karmabhoomi', fallback: '' },
+      { title: 'Vraj, Jamtha', meta: 'Promo Film · 7 Acres', url: 'videos/vraj-promo.mp4', poster: 'vraj.jpg?v=hq2', label: 'Watch Vraj', fallback: 'https://drive.google.com/file/d/1-T_KR_3vURvvVwyJ-NiQoAEMBppN80Ji/preview' }
     ];
     function openActiveFilm() {
       const film = heroFilms[current] || heroFilms[0];
-      openFilmUrl(film.title, film.meta, film.url, film.poster, false);
+      openFilmUrl(film.title, film.meta, film.url, film.poster, false, film.fallback);
     }
     const cardsData = [
       { slug: 'ayodhya.html', name: 'Ayodhya', place: 'Tarodi', acres: 10, type: 'Residential', rera: 'P50500079303', img: 'ayodhya.webp?v=hq2' },
       { slug: 'karmabhoomi.html', name: 'Karmabhoomi', place: 'Mahalgaon, Bhandara Road', acres: 40, type: 'Industrial', rera: 'P50500055060', img: 'karma1.webp?v=hq2' },
       { slug: 'dwarka.html', name: 'Dwarka', place: 'Sumthana', acres: 5, type: 'Residential', rera: 'Upcoming', img: 'dwar-2.webp?v=hq2' },
       { slug: 'vraj.html', name: 'Vraj', place: 'Jamtha', acres: 7, type: 'Residential', rera: 'PP1190002603084', img: 'vraj.jpg?v=hq2' },
-      { slug: 'govardhan.html', name: 'Govardhan', place: 'Khasarmari', acres: 21, type: 'Residential', rera: 'RERA on enquiry', img: 'karma-1.webp' }
+      { slug: 'govardhan.html', name: 'Govardhan', place: 'Khasarmari', acres: 21, type: 'Residential', rera: 'RERA on enquiry', img: 'govardhan.webp' }
     ];
 
     let current = 0;

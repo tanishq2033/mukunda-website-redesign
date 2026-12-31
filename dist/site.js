@@ -133,13 +133,25 @@ const panel = document.getElementById('panel');
 if (modal && panel) {
   modal.addEventListener('close', () => panel.replaceChildren());
   modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
+  modal.addEventListener('close', () => { if (panel) panel.replaceChildren(); });
 }
 
-function openFilmUrl(title, meta, videoUrl, poster, isYouTube) {
+function makeDriveFrame(title, driveUrl) {
+  const frame = document.createElement('iframe');
+  frame.src = driveUrl;
+  frame.title = title;
+  frame.allow = 'autoplay; fullscreen';
+  frame.allowFullscreen = true;
+  return frame;
+}
+
+function openFilmUrl(title, meta, videoUrl, poster, isYouTube, driveFallbackUrl) {
   if (!modal || !panel) return;
   const media = new URL(videoUrl, location.href);
-  const expectedOrigin = isYouTube ? 'https://www.youtube.com' : 'https://mukundainfraventures.in';
-  if (media.origin !== expectedOrigin) return;
+  const allowedOrigins = isYouTube
+    ? ['https://www.youtube.com']
+    : [location.origin, 'https://mukundainfraventures.in', 'https://drive.google.com'];
+  if (!allowedOrigins.includes(media.origin)) return;
 
   const wrapper = document.createElement('div');
   wrapper.className = 'film-wrap';
@@ -148,17 +160,33 @@ function openFilmUrl(title, meta, videoUrl, poster, isYouTube) {
   eyebrow.textContent = meta;
   const heading = document.createElement('h3');
   heading.textContent = title;
-  const player = document.createElement(isYouTube ? 'iframe' : 'video');
-  player.src = media.href;
+  let player;
   if (isYouTube) {
+    player = document.createElement('iframe');
+    player.src = media.href;
     player.title = title;
     player.allow = 'autoplay; encrypted-media; picture-in-picture';
     player.allowFullscreen = true;
+  } else if (media.origin === 'https://drive.google.com') {
+    player = makeDriveFrame(title, media.href);
   } else {
+    player = document.createElement('video');
+    player.src = media.href;
     player.controls = true;
     player.playsInline = true;
     player.autoplay = true;
+    player.preload = 'metadata';
     if (poster) player.poster = poster;
+    if (driveFallbackUrl) {
+      player.addEventListener('error', () => {
+        try {
+          const fb = new URL(driveFallbackUrl);
+          if (fb.origin === 'https://drive.google.com') {
+            player.replaceWith(makeDriveFrame(title, fb.href));
+          }
+        } catch (_) {}
+      }, { once: true });
+    }
   }
   wrapper.append(eyebrow, heading, player);
   panel.replaceChildren(wrapper);
