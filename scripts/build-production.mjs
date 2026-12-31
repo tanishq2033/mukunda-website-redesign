@@ -50,13 +50,6 @@ for (const name of names) {
   if (publish) await copyFile(new URL(name, source), new URL(name, output));
 }
 
-try {
-  const introSrc = new URL('videos/intro-govardhan.mp4', source);
-  await readFile(introSrc);
-  await mkdir(new URL('videos/', output), { recursive: true });
-  await copyFile(introSrc, new URL('videos/intro-govardhan.mp4', output));
-} catch (_) {}
-
 const cacheHeaders = await readFile(new URL('_headers', source), 'utf8');
 const securityHeaders = await readFile(new URL('security-headers.txt', import.meta.url), 'utf8');
 await writeFile(new URL('_headers', output), cacheHeaders.trimEnd() + '\n\n' + securityHeaders);

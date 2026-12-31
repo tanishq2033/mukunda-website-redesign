@@ -8,14 +8,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches){document.documentElement.classList.add('gov-intro-on');}</script>
-  <link rel="stylesheet" href="site.429a0328052a.min.css">
+  <script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches){var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];var t=n?n.type:'navigate';var e='';try{e=sessionStorage.getItem('mukunda_enter')||'';sessionStorage.removeItem('mukunda_enter');}catch(_){}if(t!=='back_forward'){if(e==='1'){document.documentElement.classList.add('page-enter');}else if(t==='reload'||!(document.referrer&&document.referrer.indexOf(location.host)!==-1)||location.pathname==='/'||/\/index\.html$/.test(location.pathname)){document.documentElement.classList.add('cover-on');}}}</script>
+  <link rel="stylesheet" href="site.af04b27d6cd4.min.css">
 </head>
 <body>
   <div class="page-bend" id="pageBend" aria-hidden="true"></div>
-  <div class="logo-cover is-video" id="govIntro" aria-label="Govardhan intro animation">
-    <video id="govIntroVideo" src="videos/intro-govardhan.mp4" muted playsinline autoplay preload="auto"></video>
-    <button type="button" class="logo-cover-skip" id="govIntroSkip">Skip Intro →</button>
+  <div class="logo-cover" id="logoCover" aria-hidden="true">
+    <div class="logo-cover-inner">
+      <img class="logo-cover-img" src="mukunda-logo-transparent.png" alt="MUKUNDA">
+      <div class="logo-cover-sub">
+        <span class="logo-cover-rule"></span>
+        <span>Mukund Group · Nagpur</span>
+      </div>
+    </div>
   </div>
 
   <header class="site-header" id="siteHeader">
@@ -401,29 +406,6 @@
   </dialog>
 
   <script src="site.abb4affa6a3e.min.js"></script>
-  <script>
-    (function () {
-      const root = document.documentElement;
-      const cover = document.getElementById('govIntro');
-      const video = document.getElementById('govIntroVideo');
-      const skip = document.getElementById('govIntroSkip');
-      if (!cover || !video || !root.classList.contains('gov-intro-on')) return;
-      let closed = false;
-      const closeIntro = () => {
-        if (closed) return;
-        closed = true;
-        root.classList.remove('gov-intro-on');
-        try { video.pause(); } catch (_) {}
-      };
-      const timer = setTimeout(closeIntro, 10000);
-      video.addEventListener('ended', () => { clearTimeout(timer); closeIntro(); });
-      video.addEventListener('error', () => { clearTimeout(timer); closeIntro(); });
-      skip?.addEventListener('click', e => { e.stopPropagation(); clearTimeout(timer); closeIntro(); });
-      cover.addEventListener('click', () => { clearTimeout(timer); closeIntro(); });
-      document.addEventListener('keydown', e => { if (e.key === 'Escape') { clearTimeout(timer); closeIntro(); } });
-      video.play?.().catch(() => { clearTimeout(timer); closeIntro(); });
-    })();
-  </script>
   
 </body>
 </html>
