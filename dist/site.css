@@ -927,6 +927,9 @@ img { display: block; max-width: 100%; }
 .cards-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 2vw, 26px); }
 .cards-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 2vw, 26px); }
 .info-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
   padding: clamp(26px, 2.8vw, 34px);
   background: var(--white);
   border: 1px solid var(--line-dark);
@@ -960,14 +963,18 @@ img { display: block; max-width: 100%; }
   color: var(--forest-muted);
 }
 .gallery-item figcaption strong { font-family: var(--display); font-size: 15px; font-weight: 500; color: var(--forest-deep); }
-.phase-stats { list-style: none; margin: 16px 0 0; padding: 14px 0 0; border-top: 1px solid var(--line-dark); display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; }
-.phase-stats li { display: flex; justify-content: space-between; gap: 12px; }
-.phase-stats strong { color: var(--forest-deep); font-weight: 500; }
-.phase-stats span { color: var(--forest-muted); text-align: right; }
+.phase-card .eyebrow { min-height: 1.5em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.phase-card h3 { margin: 10px 0 12px; }
+.phase-card p { margin: 0 0 20px; min-height: 6.9em; }
+.phase-stats { list-style: none; margin: 0 0 22px; padding: 16px 0 0; border-top: 1px solid var(--line-dark); display: flex; flex-direction: column; gap: 9px; font-size: 13.5px; }
+.phase-stats li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.phase-stats strong { color: var(--forest-deep); font-weight: 500; white-space: nowrap; }
+.phase-stats span { color: var(--forest-muted); text-align: right; font-variant-numeric: tabular-nums; }
 .phase-status {
   display: inline-block;
-  margin-top: 14px;
-  padding: 4px 10px;
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 5px 12px;
   border-radius: 999px;
   font-size: 10px;
   font-weight: 600;
@@ -975,6 +982,9 @@ img { display: block; max-width: 100%; }
   text-transform: uppercase;
   background: var(--navy-deep);
   color: var(--white);
+}
+@media (max-width: 1024px) {
+  .phase-card p { min-height: 0; }
 }
 .phase-status.is-proposed { background: var(--red); }
 .connectivity-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 24px; }
