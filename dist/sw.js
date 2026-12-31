@@ -1,7 +1,7 @@
-const CACHE_NAME = 'mukunda-static-a12483fe41ec';
-const HTML_CACHE = 'mukunda-pages-a12483fe41ec';
+const CACHE_NAME = 'mukunda-static-9ba5273cd1e9';
+const HTML_CACHE = 'mukunda-pages-9ba5273cd1e9';
 const PRECACHE_URLS = [
-  './site.51d43a6d3265.min.css',
+  './site.e81807fc2b4d.min.css',
   './site.abb4affa6a3e.min.js',
 ];
 
