@@ -412,7 +412,7 @@
       { slug: 'karmabhoomi.html', name: 'Karmabhoomi', place: 'Mahalgaon, Bhandara Road', acres: 40, type: 'Industrial', rera: 'P50500055060', img: 'karma1.webp?v=hq2' },
       { slug: 'dwarka.html', name: 'Dwarka', place: 'Sumthana', acres: 5, type: 'Residential', rera: 'Upcoming', img: 'dwar-2.webp?v=hq2' },
       { slug: 'vraj.html', name: 'Vraj', place: 'Jamtha', acres: 7, type: 'Residential', rera: 'PP1190002603084', img: 'vraj.jpg?v=hq2' },
-      { slug: 'govardhan.html', name: 'Govardhan', place: 'Khasarmari', acres: 21, type: 'Residential', rera: 'PP1190002602797', img: 'govardhan.webp' }
+      { slug: 'govardhan.html', name: 'Govardhan', place: 'Khasarmari', acres: 21, phases: '3 phases', type: 'Residential', rera: 'PP1190002602797', img: 'govardhan.webp' }
     ];
 
     let current = 0;
@@ -494,7 +494,7 @@
           <a class="project-card${p.rera === 'Upcoming' ? ' is-upcoming' : ''}" href="${p.slug}" style="animation-delay:${(i % 3) * 60}ms">
             <figure class="project-media">${p.rera === 'Upcoming' ? '<span class="project-upcoming-badge"><span class="upcoming-dot" aria-hidden="true"></span>Upcoming</span>' : ''}<img loading="lazy" src="${p.img}" alt="${p.name} in ${p.place}, Nagpur"></figure>
             <div class="project-top"><h3>${p.name}</h3><span class="project-arrow" aria-hidden="true">↗</span></div>
-            <div class="project-meta"><span>${p.type} · ${p.place} · ${p.acres} acres</span><span class="project-rera">${p.rera === 'Applied for' ? 'RERA applied' : p.rera}</span></div>
+            <div class="project-meta"><span>${p.type} · ${p.place} · ${p.acres} acres${p.phases ? ' · ' + p.phases : ''}</span><span class="project-rera">${p.rera === 'Applied for' ? 'RERA applied' : p.rera}</span></div>
           </a>`;
       }).join('');
       if (window.observeBends) window.observeBends();
