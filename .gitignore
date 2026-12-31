@@ -1,6 +1,5 @@
 node_modules/
 production/
-dist/videos/*.mp4
 .env
 .env.*
 !.env.example
